@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>Enter Book title:
+        <input type="text" id="title">
+    </p>
+    <p>
+        Enter Author name:
+        <input type="text" id="Author">
+    </p>
+    <button onclick="addbook()">Add Book</button>
+    <p id="result"></p>
+
+    <p>
+        Enter name of the book :
+        <input type="text" id="isbook">
+        Enter student name:
+        <input type="text" id="stuname">
+        <button onclick="issuebook()">Issue Book</button>
+    </p>
+    <p id="res"></p>
+
+    <p>
+        <button onclick="vissue()">View Issued Book</button>
+    </p>
+
+    <p>
+        Enter book title:
+        <input type="text" id="booktitle">
+    </p>
+    <p>
+        Enter book title:
+        <input type="text" id="delt">
+        <button onclick="del()">Delete</button>
+    </p>
+    <p id="deltitle"></p>
+
+    <script>
+       let books=new Map()
+       function addbook(){
+            let btitle = document.getElementById("title").value
+            let bauthor = document.getElementById("author").value
+            books.set(btitle, bauthor)
+
+            document.getElementById("result").innerHTML ="Book added: " +books.btitle + "  " +books.bauthor
+        }
+
+        function issuebook(){
+            t=document.getElementById("isbook").value
+            if(books.has(t)){
+                document.write("Book Issued")
+            }
+            document.getElementById("res").innerHTML='Book issued:'+t       
+         }
+
+         function vissue(){
+            
+         }
+
+         function del(){
+            let title = document.getElementById("delt").value
+            if (books.has(title)) {
+                books.delete(title)
+                document.getElementById("deltitle").innerHTML = "Deleted successfully"
+            }
+            else {
+                document.getElementById("deltitle").innerHTML ="Book not found"
+            }
+
+         }
+    </script>
+
+</body>
+</html>
