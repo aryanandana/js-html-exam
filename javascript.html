@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,75 +6,98 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
-<body>
+<body>   
     <p>Enter Book title:
         <input type="text" id="title">
     </p>
-    <p>
-        Enter Author name:
-        <input type="text" id="Author">
+    <p>Enter Author name:
+        <input type="text" id="author">
     </p>
-    <button onclick="addbook()">Add Book</button>
     <p id="result"></p>
 
-    <p>
-        Enter name of the book :
+    <p>Enter name of the book:
         <input type="text" id="isbook">
-        Enter student name:
+    </p>
+
+    <p>Enter student name:
         <input type="text" id="stuname">
-        <button onclick="issuebook()">Issue Book</button>
+    </p>   
+    <p id="res"></p>   
+    <p id="view"></p>
+    <p>Enter book title:
+        <input type="text" id="delt">     
     </p>
-    <p id="res"></p>
-
-    <p>
-        <button onclick="vissue()">View Issued Book</button>
-    </p>
-
-    <p>
-        Enter book title:
-        <input type="text" id="booktitle">
-    </p>
-    <p>
-        Enter book title:
-        <input type="text" id="delt">
-        <button onclick="del()">Delete</button>
-    </p>
+     <button onclick="addbook()">Add Book</button>
+     <button onclick="issuebook()">Issue Book</button>
+      <button onclick="vissue()">View Issued Book</button>
+     <button onclick="del()">Delete</button>
     <p id="deltitle"></p>
 
     <script>
-       let books=new Map()
-       function addbook(){
+
+        let books = new Map()
+        let issued = new Map()
+
+        function addbook() {
+
             let btitle = document.getElementById("title").value
             let bauthor = document.getElementById("author").value
+
             books.set(btitle, bauthor)
 
-            document.getElementById("result").innerHTML ="Book added: " +books.btitle + "  " +books.bauthor
+            document.getElementById("result").innerHTML =
+                "Book added: " + btitle + " - " + bauthor
         }
 
-        function issuebook(){
-            t=document.getElementById("isbook").value
-            if(books.has(t)){
-                document.write("Book Issued")
-            }
-            document.getElementById("res").innerHTML='Book issued:'+t       
-         }
+        function issuebook() {
 
-         function vissue(){
-            
-         }
+            let t = document.getElementById("isbook").value
+            let student = document.getElementById("stuname").value
 
-         function del(){
-            let title = document.getElementById("delt").value
-            if (books.has(title)) {
-                books.delete(title)
-                document.getElementById("deltitle").innerHTML = "Deleted successfully"
+            if (books.has(t)) {
+
+                issued.set(t, student)
+
+                document.getElementById("res").innerHTML =
+                    "Book issued: " + t + " to " + student
+
             }
             else {
-                document.getElementById("deltitle").innerHTML ="Book not found"
+                document.getElementById("res").innerHTML =
+                    "Book not found"
+            }
+        }
+
+        function vissue() {
+
+            let output = ""
+
+            for (let [book, student] of issued) {
+
+                output += "Book: " + book +
+                    " Student: " + student + "<br>"
             }
 
-         }
-    </script>
+            document.getElementById("view").innerHTML = output
+        }
 
+        function del() {
+
+            let title = document.getElementById("delt").value
+
+            if (books.has(title)) {
+
+                books.delete(title)
+
+                document.getElementById("deltitle").innerHTML =
+                    "Deleted successfully"
+            }
+            else {
+                document.getElementById("deltitle").innerHTML =
+                    "Book not found"
+            }
+        }
+
+    </script>
 </body>
 </html>
